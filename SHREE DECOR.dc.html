@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#131010;font-family:'Jost',sans-serif;color:#ece4d6;-webkit-font-smoothing:antialiased}
+a{color:#d8a95f;text-decoration:none}
+a:hover{color:#eec585}
+input::placeholder,textarea::placeholder{color:#8d8171}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,169,95,.55)}70%{box-shadow:0 0 0 14px rgba(216,169,95,0)}100%{box-shadow:0 0 0 0 rgba(216,169,95,0)}}
+@media (max-width:1080px){#sd-nav{display:none !important}}
+</style>
+</helmet>
+
+<!-- ============ HEADER ============ -->
+<header data-screen-label="Header" style="position:fixed;top:0;left:0;right:0;z-index:60;background:linear-gradient(180deg,rgba(12,9,8,.85),rgba(12,9,8,0));backdrop-filter:blur(2px)">
+  <div style="max-width:1320px;margin:0 auto;padding:0 36px;height:78px;display:flex;align-items:center;gap:32px">
+    <a href="#top" style="display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:50%;border:1.5px solid {{ accent }};display:flex;align-items:center;justify-content:center;font-family:'Tiro Devanagari Hindi',serif;font-size:19px;color:{{ accent }};background:rgba(12,9,8,.4)">श्री</span>
+      <span style="display:flex;flex-direction:column;line-height:1">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.3em;font-weight:600;color:#f3ead7">SHREE DECOR</span>
+        <span style="margin-top:4px;font-size:9px;letter-spacing:.42em;color:#b9a27c">HOME &nbsp;·&nbsp; DECOR &nbsp;·&nbsp; WALLPAPER</span>
+      </span>
+    </a>
+    <nav id="sd-nav" style="display:flex;gap:clamp(14px,2vw,30px);margin-left:auto;align-items:center;min-width:0">
+      <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="6">
+        <a href="{{ nav.href }}" style="font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#d9cdb8;white-space:nowrap;padding:6px 0" style-hover="color:{{ accent }}">{{ nav.label }}</a>
+      </sc-for>
+    </nav>
+    <button onClick="{{ openQuote }}" style="flex:none;margin-left:auto;display:flex;align-items:center;gap:10px;background:transparent;border:1px solid {{ accent }};color:#f3ead7;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 24px;border-radius:999px;cursor:pointer;transition:all .25s;white-space:nowrap" style-hover="background:{{ accent }};color:#1a120c">Get a Quote</button>
+  </div>
+</header>
+
+<!-- ============ CINEMATIC HERO ============ -->
+<section id="top" data-screen-label="Hero" style="position:relative;height:100vh;min-height:660px;overflow:hidden;background:#0c0908">
+  <video ref="{{ heroVideoRef }}" src="hero-tour.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(.72) contrast(1.06) saturate(.92) sepia(.12)"></video>
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 100%,rgba(12,9,8,.88) 0%,rgba(12,9,8,.35) 45%,rgba(12,9,8,.15) 70%),linear-gradient(180deg,rgba(12,9,8,.5) 0%,rgba(12,9,8,0) 30%);pointer-events:none"></div>
+  <div style="position:relative;height:100%;max-width:1320px;margin:0 auto;padding:0 36px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:90px;pointer-events:none">
+    <div style="animation:fadeUp 1.2s .2s ease both;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">Since every wall tells a story</div>
+    <h1 style="animation:fadeUp 1.2s .45s ease both;margin:22px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(44px,6vw,80px);line-height:1.08;color:#f6efdf;text-wrap:balance;max-width:900px">Spaces that feel<br><em style="font-weight:400;color:#e6c893">extraordinary</em></h1>
+    <p style="animation:fadeUp 1.2s .7s ease both;margin:24px 0 0;font-size:15px;font-weight:300;line-height:1.8;color:#cfc3ad;max-width:520px">Premium wallpapers, wall decor, furniture and lighting — curated and installed with a craftsman's eye. Walk in, and let the quality speak.</p>
+    <div style="animation:fadeUp 1.2s .95s ease both;display:flex;gap:16px;margin-top:38px;pointer-events:auto">
+      <a href="#collections" style="display:inline-flex;align-items:center;gap:12px;background:{{ accent }};color:#1a120c;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:all .25s" style-hover="background:#eec585;color:#1a120c">Explore Collections</a>
+      <a href="#lookbook" style="display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(236,228,214,.4);color:#ece4d6;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:15px 32px;border-radius:999px;transition:all .25s" style-hover="border-color:{{ accent }};color:{{ accent }}">The Wall Gallery</a>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:44px;background:linear-gradient(180deg,{{ accent }},transparent);animation:fadeUp 1.2s 1.2s ease both"></div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections" data-screen-label="Collections" style="max-width:1320px;margin:0 auto;padding:110px 36px 40px">
+  <div class="rv" style="text-align:center;max-width:640px;margin:0 auto 54px">
+    <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">Discover Our Collection</div>
+    <h2 style="margin:16px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;line-height:1.15;color:#f3ead7">Every piece, a signature</h2>
+    <p style="margin:16px 0 0;font-size:14px;font-weight:300;line-height:1.8;color:#b3a890">Eight curated worlds of decor — each crafted to weave your story into your sanctuary.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+    <sc-for list="{{ collections }}" as="c" hint-placeholder-count="8">
+      <a href="#contact" onClick="{{ c.quote }}" class="rv" style="position:relative;display:block;height:280px;border-radius:12px;overflow:hidden;background:#1e1815">
+        <div style="position:absolute;inset:0">
+          <image-slot id="{{ c.slotId }}" shape="rect" placeholder="{{ c.name }}"></image-slot>
+        </div>
+        <div style="position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(12,9,8,0),rgba(12,9,8,.88));pointer-events:none"></div>
+        <div style="position:absolute;left:18px;right:18px;bottom:16px;pointer-events:none">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:#f6efdf">{{ c.name }}</div>
+          <div style="margin-top:4px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:{{ accent }}">{{ c.tag }} →</div>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ============ WALL GALLERY / LOOKBOOK ============ -->
+<section id="lookbook" data-screen-label="Wall Gallery" style="max-width:1320px;margin:0 auto;padding:80px 36px 40px">
+  <div class="rv" style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">The Wall Gallery</div>
+      <h2 style="margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;color:#f3ead7">Distinctive adornments</h2>
+    </div>
+    <p style="max-width:360px;font-size:13.5px;font-weight:300;line-height:1.8;color:#b3a890;margin:0">More than decorations — statements. Wallpapers, mirrors and wall art photographed in real Shree Decor homes.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px">
+    <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+      <div class="rv" style="position:relative;border-radius:12px;overflow:hidden;background:#1e1815;grid-column:span {{ g.cols }};grid-row:span {{ g.rows }}">
+        <div style="position:absolute;inset:0">
+          <image-slot id="{{ g.slotId }}" shape="rect" placeholder="{{ g.label }}"></image-slot>
+        </div>
+        <div style="position:absolute;left:16px;bottom:38px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#f6efdf;background:rgba(12,9,8,.55);backdrop-filter:blur(4px);padding:7px 14px;border-radius:999px;pointer-events:none">{{ g.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ============ SHOP THE LOOK ============ -->
+<section id="look" data-screen-label="Shop the Look" style="max-width:1320px;margin:0 auto;padding:80px 36px 40px">
+  <div class="rv" style="text-align:center;margin-bottom:44px">
+    <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">Shop the Look</div>
+    <h2 style="margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;color:#f3ead7">One room, every detail</h2>
+  </div>
+  <div class="rv" style="position:relative;height:560px;border-radius:16px;overflow:hidden;background:#1e1815">
+    <div style="position:absolute;inset:0">
+      <image-slot id="look-photo" shape="rect" placeholder="Drop a styled room photo — hotspots will sit on top"></image-slot>
+    </div>
+    <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="3">
+      <button onClick="{{ h.toggle }}" title="{{ h.name }}" style="position:absolute;left:{{ h.x }};top:{{ h.y }};width:30px;height:30px;border-radius:50%;border:none;background:{{ accent }};color:#1a120c;font-size:16px;font-weight:600;cursor:pointer;animation:pulse 2.4s infinite;display:flex;align-items:center;justify-content:center">+</button>
+    </sc-for>
+    <sc-if value="{{ activeHotspot }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:{{ activeHotspot.cardX }};top:{{ activeHotspot.cardY }};width:250px;background:rgba(19,14,11,.92);backdrop-filter:blur(10px);border:1px solid rgba(216,169,95,.35);border-radius:12px;padding:18px 20px;animation:modalIn .25s ease both">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#f6efdf">{{ activeHotspot.name }}</div>
+        <div style="margin-top:4px;font-size:11.5px;color:#b3a890">{{ activeHotspot.desc }}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+          <div style="font-size:14px;font-weight:500;color:{{ accent }};white-space:nowrap">{{ activeHotspot.price }}</div>
+          <button onClick="{{ activeHotspot.quote }}" style="background:{{ accent }};border:none;color:#1a120c;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer" style-hover="background:#eec585">Get a Quote</button>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" data-screen-label="About" style="background:#f2ead9;color:#241b13;margin-top:80px">
+  <div style="max-width:1320px;margin:0 auto;padding:96px 36px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
+    <div class="rv" style="position:relative;height:460px;min-width:0">
+      <div style="position:absolute;inset:0;overflow:hidden;border-radius:14px"><image-slot id="about-photo" shape="rounded" radius="14" placeholder="Photo of the Shree Decor showroom"></image-slot></div>
+      <div style="position:absolute;right:-18px;bottom:-18px;background:#131010;color:#f3ead7;border-radius:12px;padding:22px 26px;box-shadow:0 18px 40px rgba(12,9,8,.35)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:34px;color:{{ accent }}">1000+</div>
+        <div style="margin-top:2px;font-size:11.5px;letter-spacing:.08em;color:#cfc3ad">homes transformed</div>
+      </div>
+    </div>
+    <div class="rv" style="min-width:0">
+      <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:#a8642e">About Shree Decor</div>
+      <h2 style="margin:16px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;line-height:1.15">The art of bespoke living</h2>
+      <p style="margin:20px 0 0;font-size:14.5px;font-weight:300;line-height:1.9;color:#54483a">Shree Decor is a celebration of craft. From premium imported wallpapers to hand-finished furniture, lighting, curtains and wall panels — we source, curate and install every piece ourselves, so the quality you see in our showroom is the quality that reaches your walls.</p>
+      <p style="margin:14px 0 0;font-size:14.5px;font-weight:300;line-height:1.9;color:#54483a">Visit us once, and the finish will do the talking.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px;border-top:1px solid #ddd0b8;padding-top:26px">
+        <sc-for list="{{ aboutStats }}" as="s" hint-placeholder-count="3">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500">{{ s.value }}</div>
+            <div style="margin-top:4px;font-size:11.5px;color:#8a7a62">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" data-screen-label="Featured Projects" style="max-width:1320px;margin:0 auto;padding:96px 36px 40px">
+  <div class="rv" style="text-align:center;margin-bottom:44px">
+    <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">Featured Projects</div>
+    <h2 style="margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;color:#f3ead7">A glimpse into our work</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+      <div class="rv" style="border-radius:12px;overflow:hidden;background:#1e1815;border:1px solid rgba(236,228,214,.07)">
+        <div style="height:230px;position:relative">
+          <image-slot id="{{ p.slotId }}" shape="rect" placeholder="{{ p.name }}"></image-slot>
+        </div>
+        <div style="padding:20px 22px 22px">
+          <div style="font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:{{ accent }}">{{ p.scope }}</div>
+          <div style="margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:22px;color:#f3ead7">{{ p.name }}</div>
+          <div style="margin-top:6px;font-size:12.5px;font-weight:300;line-height:1.7;color:#b3a890">{{ p.desc }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" data-screen-label="Contact" style="max-width:1320px;margin:0 auto;padding:80px 36px 100px">
+  <div class="rv" style="background:#1a1512;border:1px solid rgba(216,169,95,.22);border-radius:18px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;padding:56px;overflow:hidden;position:relative">
+    <div style="position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(216,169,95,.14),transparent 70%);pointer-events:none"></div>
+    <div>
+      <div style="font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:{{ accent }}">Contact Us</div>
+      <h2 style="margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.15;color:#f3ead7">Let's style your space</h2>
+      <p style="margin:16px 0 0;font-size:13.5px;font-weight:300;line-height:1.8;color:#b3a890;max-width:360px">Reach out for personalised assistance with wallpaper, decor, furniture and styling — or visit the showroom and see the quality yourself.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:32px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:38px;height:38px;border:1px solid rgba(216,169,95,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:{{ accent }};font-size:14px">☏</span>
+          <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d8171">Manish Mathur</div><a href="tel:+917300004400" style="font-size:16px;color:#f3ead7" style-hover="color:{{ accent }}">+91 73000 04400</a></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:38px;height:38px;border:1px solid rgba(216,169,95,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:{{ accent }};font-size:14px">✦</span>
+          <div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d8171">Showroom hours</div><div style="font-size:14px;color:#e2d8c4">Monday – Sunday, 10 AM – 8 PM</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="align-self:center">
+      <sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:36px 24px;border:1px solid rgba(216,169,95,.3);border-radius:14px">
+          <div style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:rgba(216,169,95,.15);color:{{ accent }};font-size:22px;display:flex;align-items:center;justify-content:center">✓</div>
+          <div style="margin-top:16px;font-family:'Cormorant Garamond',serif;font-size:26px;color:#f3ead7">Thank you!</div>
+          <div style="margin-top:8px;font-size:13px;font-weight:300;color:#b3a890">Your enquiry has been sent. Manish will call you back shortly.</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ formNotSent }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <input value="{{ fName }}" onChange="{{ setFName }}" placeholder="Your name" style="background:rgba(236,228,214,.06);border:1px solid rgba(236,228,214,.16);border-radius:10px;padding:14px 18px;font-family:'Jost',sans-serif;font-size:13px;color:#f3ead7;outline:none" style-focus="border-color:{{ accent }}"></input>
+          <input value="{{ fPhone }}" onChange="{{ setFPhone }}" placeholder="Phone number" inputMode="tel" style="background:rgba(236,228,214,.06);border:1px solid {{ fPhoneBorder }};border-radius:10px;padding:14px 18px;font-family:'Jost',sans-serif;font-size:13px;color:#f3ead7;outline:none" style-focus="border-color:{{ accent }}"></input>
+          <textarea value="{{ fMsg }}" onChange="{{ setFMsg }}" placeholder="What are you looking for? (wallpaper, furniture, full room styling…)" rows="{{ four }}" style="grid-column:span 2;background:rgba(236,228,214,.06);border:1px solid rgba(236,228,214,.16);border-radius:10px;padding:14px 18px;font-family:'Jost',sans-serif;font-size:13px;color:#f3ead7;outline:none;resize:vertical" style-focus="border-color:{{ accent }}"></textarea>
+        </div>
+        <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:10px;font-size:12px;color:#e07856">{{ formError }}</div>
+        </sc-if>
+        <button onClick="{{ submitForm }}" style="margin-top:16px;width:100%;background:{{ accent }};border:none;color:#1a120c;font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:15px;border-radius:999px;cursor:pointer;transition:background .25s" style-hover="background:#eec585">Send Enquiry</button>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer data-screen-label="Footer" style="background:#0c0908;border-top:1px solid rgba(236,228,214,.08)">
+  <div style="max-width:1320px;margin:0 auto;padding:64px 36px 0;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:50%;border:1.5px solid {{ accent }};display:flex;align-items:center;justify-content:center;font-family:'Tiro Devanagari Hindi',serif;font-size:18px;color:{{ accent }}">श्री</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.3em;font-weight:600;color:#f3ead7">SHREE DECOR</span>
+      </div>
+      <p style="margin:18px 0 0;font-size:12.5px;font-weight:300;line-height:1.8;color:#8d8171;max-width:260px">Premium home decor, wallpaper, furniture and lighting — curated with a craftsman's eye.</p>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#b9a27c;margin-bottom:18px">Collections</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ footerCats }}" as="l" hint-placeholder-count="6">
+          <a href="#collections" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">{{ l }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#b9a27c;margin-bottom:18px">Explore</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="#lookbook" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">Wall Gallery</a>
+        <a href="#look" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">Shop the Look</a>
+        <a href="#projects" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">Projects</a>
+        <a href="#about" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">About Us</a>
+        <a href="#contact" style="font-size:12.5px;font-weight:300;color:#a89a82" style-hover="color:{{ accent }}">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#b9a27c;margin-bottom:18px">Newsletter</div>
+      <p style="margin:0 0 14px;font-size:12.5px;font-weight:300;line-height:1.7;color:#8d8171">New arrivals, design ideas and offers — straight to your inbox.</p>
+      <sc-if value="{{ newsSent }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12.5px;color:{{ accent }}">✓ Subscribed — welcome to Shree Decor.</div>
+      </sc-if>
+      <sc-if value="{{ newsNotSent }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:10px">
+          <input value="{{ newsEmail }}" onChange="{{ setNewsEmail }}" onKeyDown="{{ newsEnter }}" placeholder="Email address" inputMode="email" style="flex:1;min-width:0;background:rgba(236,228,214,.06);border:1px solid {{ newsBorder }};border-radius:999px;padding:12px 18px;font-family:'Jost',sans-serif;font-size:12.5px;color:#f3ead7;outline:none" style-focus="border-color:{{ accent }}"></input>
+          <button onClick="{{ submitNews }}" style="flex:none;background:{{ accent }};border:none;color:#1a120c;font-family:'Jost',sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;padding:12px 20px;border-radius:999px;cursor:pointer" style-hover="background:#eec585">Send</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:48px auto 0;padding:20px 36px;border-top:1px solid rgba(236,228,214,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;color:#6f6455">
+    <span>© 2026 Shree Decor. All rights reserved.</span>
+    <span>Manish Mathur · <a href="tel:+917300004400" style="color:#8d8171" style-hover="color:{{ accent }}">+91 73000 04400</a></span>
+  </div>
+</footer>
+
+<!-- ============ QUOTE MODAL ============ -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(8,6,5,.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div onClick="{{ stopClick }}" style="background:#1a1512;border:1px solid rgba(216,169,95,.3);border-radius:16px;padding:40px;width:400px;max-width:100%;animation:modalIn .25s ease both;position:relative">
+      <button onClick="{{ closeModal }}" title="Close" style="position:absolute;top:14px;right:14px;width:30px;height:30px;border:none;background:transparent;color:#8d8171;font-size:18px;cursor:pointer" style-hover="color:#f3ead7">×</button>
+      <sc-if value="{{ modalSent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:14px 0">
+          <div style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:rgba(216,169,95,.15);color:{{ accent }};font-size:22px;display:flex;align-items:center;justify-content:center">✓</div>
+          <h3 style="margin:18px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;color:#f3ead7">Request sent</h3>
+          <p style="margin:10px 0 0;font-size:12.5px;font-weight:300;line-height:1.7;color:#b3a890">Manish will call you back shortly with a personalised quote.</p>
+          <button onClick="{{ closeModal }}" style="margin-top:22px;background:{{ accent }};border:none;color:#1a120c;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:12px 28px;border-radius:999px;cursor:pointer">Done</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ modalNotSent }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:{{ accent }}">Get a Quote</div>
+        <h3 style="margin:10px 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;color:#f3ead7">{{ modalTitle }}</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:22px">
+          <input value="{{ mName }}" onChange="{{ setMName }}" placeholder="Your name" style="background:rgba(236,228,214,.06);border:1px solid rgba(236,228,214,.16);border-radius:10px;padding:13px 18px;font-family:'Jost',sans-serif;font-size:13px;color:#f3ead7;outline:none" style-focus="border-color:{{ accent }}"></input>
+          <input value="{{ mPhone }}" onChange="{{ setMPhone }}" onKeyDown="{{ mEnter }}" placeholder="Phone number" inputMode="tel" style="background:rgba(236,228,214,.06);border:1px solid {{ mPhoneBorder }};border-radius:10px;padding:13px 18px;font-family:'Jost',sans-serif;font-size:13px;color:#f3ead7;outline:none" style-focus="border-color:{{ accent }}"></input>
+          <sc-if value="{{ modalError }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:12px;color:#e07856">{{ modalError }}</div>
+          </sc-if>
+          <button onClick="{{ submitModal }}" style="background:{{ accent }};border:none;color:#1a120c;font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:14px;border-radius:999px;cursor:pointer;transition:background .25s" style-hover="background:#eec585">Request Callback</button>
+          <div style="font-size:10.5px;color:#6f6455;text-align:center">We'll only use your number to call you back</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<div style="display:none;height:0;overflow:hidden"><x-import component-from-global-scope="image-slot" from="./image-slot.js" id="loader-mount" hint-size="0,0"></x-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#d8a95f&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#d8a95f&quot;, &quot;#c8452e&quot;, &quot;#9caf88&quot;, &quot;#b98a9e&quot;], &quot;section&quot;: &quot;Style&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    modalOpen: false, modalTitle: 'Tell us what you love', modalSent: false,
+    mName: '', mPhone: '', modalError: '',
+    fName: '', fPhone: '', fMsg: '', formSent: false, formError: '',
+    newsEmail: '', newsSent: false, newsError: false,
+    activeSpot: null
+  };
+
+  componentDidMount() {
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this._io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    this._observeAll();
+    this._mo = new MutationObserver(() => this._observeAll());
+    this._mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  _observeAll() {
+    document.querySelectorAll('.rv:not(.in)').forEach(el => this._io.observe(el));
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._mo) this._mo.disconnect();
+  }
+
+  heroVideoRef = (el) => {
+    if (!el || this._heroVideo === el) return;
+    this._heroVideo = el;
+    const KEY = 'shree-decor-hero-video-t';
+    const saved = parseFloat(localStorage.getItem(KEY));
+    const restore = () => {
+      if (!isNaN(saved) && saved > 0 && saved < el.duration) el.currentTime = saved;
+      el.play().catch(() => {});
+    };
+    if (el.readyState >= 1) restore(); else el.addEventListener('loadedmetadata', restore, { once: true });
+    el.addEventListener('canplay', () => { if (el.paused) el.play().catch(() => {}); });
+    el.addEventListener('timeupdate', () => {
+      const t = el.currentTime;
+      if (Math.abs(t - (this._lastT || 0)) > 1) { this._lastT = t; localStorage.setItem(KEY, String(t)); }
+    });
+  };
+
+  validPhone(v) {
+    const d = (v || '').replace(/\D/g, '');
+    return d.length >= 10 && d.length <= 12;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accentColor ?? '#d8a95f';
+
+    const openQuote = (title) => () => this.setState({
+      modalOpen: true, modalSent: false, modalError: '',
+      modalTitle: typeof title === 'string' ? title : 'Tell us what you love'
+    });
+
+    const hotspotData = [
+      { id: 'h1', x: '30%', y: '34%', cardX: 'calc(30% + 42px)', cardY: '26%', name: 'Textured Wallpaper', desc: 'Imported vinyl, seamless install', price: 'from ₹95 / sq.ft' },
+      { id: 'h2', x: '58%', y: '58%', cardX: 'calc(58% + 42px)', cardY: '50%', name: 'Accent Armchair', desc: 'Solid sheesham, velvet upholstery', price: '₹24,500' },
+      { id: 'h3', x: '78%', y: '28%', cardX: 'calc(78% - 292px)', cardY: '20%', name: 'Brass Wall Sconce', desc: 'Warm dimmable glow', price: '₹6,800' }
+    ];
+    const active = hotspotData.find(h => h.id === s.activeSpot);
+
+    return {
+      accent,
+      four: 4,
+      heroVideoRef: this.heroVideoRef,
+      navItems: [
+        { label: 'Collections', href: '#collections' },
+        { label: 'Wall Gallery', href: '#lookbook' },
+        { label: 'Shop the Look', href: '#look' },
+        { label: 'About', href: '#about' },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Contact', href: '#contact' }
+      ],
+      collections: [
+        { slotId: 'col-wallpaper', name: 'Wallpaper', tag: 'Imported & custom', quote: (e) => { e.preventDefault(); openQuote('Wallpaper enquiry')(); } },
+        { slotId: 'col-wall', name: 'Wall Decor & Mirrors', tag: 'Statement walls', quote: (e) => { e.preventDefault(); openQuote('Wall decor enquiry')(); } },
+        { slotId: 'col-room', name: 'Room Decor', tag: 'Vases · figurines · candles', quote: (e) => { e.preventDefault(); openQuote('Room decor enquiry')(); } },
+        { slotId: 'col-furniture', name: 'Furniture', tag: 'Handcrafted pieces', quote: (e) => { e.preventDefault(); openQuote('Furniture enquiry')(); } },
+        { slotId: 'col-lighting', name: 'Lighting', tag: 'Chandeliers & sconces', quote: (e) => { e.preventDefault(); openQuote('Lighting enquiry')(); } },
+        { slotId: 'col-curtains', name: 'Curtains & Fabrics', tag: 'Made to measure', quote: (e) => { e.preventDefault(); openQuote('Curtains enquiry')(); } },
+        { slotId: 'col-flooring', name: 'Flooring & Wall Panels', tag: 'Wood · WPC · louvers', quote: (e) => { e.preventDefault(); openQuote('Flooring enquiry')(); } },
+        { slotId: 'col-custom', name: 'Custom Styling', tag: 'Full-room makeovers', quote: (e) => { e.preventDefault(); openQuote('Custom styling enquiry')(); } }
+      ],
+      gallery: [
+        { slotId: 'gal-1', label: 'Living room feature wall', cols: 2, rows: 2 },
+        { slotId: 'gal-2', label: 'Antique mirror', cols: 1, rows: 2 },
+        { slotId: 'gal-3', label: 'Wall sconces', cols: 1, rows: 1 },
+        { slotId: 'gal-4', label: 'Wooden wall art', cols: 1, rows: 1 },
+        { slotId: 'gal-5', label: 'Bedroom wallpaper', cols: 2, rows: 2 },
+        { slotId: 'gal-6', label: 'Console styling', cols: 2, rows: 1 },
+        { slotId: 'gal-7', label: 'Metal wall decor', cols: 1, rows: 1 },
+        { slotId: 'gal-8', label: 'Curtain drapery', cols: 1, rows: 1 }
+      ],
+      hotspots: hotspotData.map(h => ({
+        ...h,
+        toggle: () => this.setState({ activeSpot: s.activeSpot === h.id ? null : h.id })
+      })),
+      activeHotspot: active ? { ...active, quote: openQuote(active.name + ' — quote') } : null,
+      aboutStats: [
+        { value: '8', label: 'curated collections' },
+        { value: '500+', label: 'wallpaper designs in store' },
+        { value: '10 yr', label: 'installation expertise' }
+      ],
+      projects: [
+        { slotId: 'proj-1', scope: 'Full home styling', name: 'Villa on Ajmer Road', desc: 'Wallpaper, panels and lighting across 4 bedrooms and a double-height living room.' },
+        { slotId: 'proj-2', scope: 'Commercial', name: 'Boutique Hotel Lobby', desc: 'Custom murals, brass sconces and bespoke console tables for a heritage-look lobby.' },
+        { slotId: 'proj-3', scope: 'Living room makeover', name: 'Residence at Vaishali Nagar', desc: 'A textured feature wall, made-to-measure drapery and curated decor pieces.' }
+      ],
+      footerCats: ['Wallpaper', 'Wall Decor & Mirrors', 'Room Decor', 'Furniture', 'Lighting', 'Curtains & Fabrics', 'Flooring & Wall Panels'],
+      // header/modal
+      openQuote: openQuote(),
+      modalOpen: s.modalOpen, modalTitle: s.modalTitle,
+      modalSent: s.modalSent, modalNotSent: !s.modalSent, modalError: s.modalError,
+      mName: s.mName, mPhone: s.mPhone,
+      mPhoneBorder: s.modalError ? '#b85c3e' : 'rgba(236,228,214,.16)',
+      closeModal: () => this.setState({ modalOpen: false }),
+      stopClick: (e) => e.stopPropagation(),
+      setMName: (e) => this.setState({ mName: e.target.value }),
+      setMPhone: (e) => this.setState({ mPhone: e.target.value, modalError: '' }),
+      submitModal: () => {
+        if (!this.validPhone(s.mPhone)) { this.setState({ modalError: 'Please enter a valid phone number' }); return; }
+        this.setState({ modalSent: true, modalError: '' });
+      },
+      mEnter: (e) => {
+        if (e.key !== 'Enter') return;
+        if (!this.validPhone(s.mPhone)) { this.setState({ modalError: 'Please enter a valid phone number' }); return; }
+        this.setState({ modalSent: true, modalError: '' });
+      },
+      // contact form
+      fName: s.fName, fPhone: s.fPhone, fMsg: s.fMsg,
+      formSent: s.formSent, formNotSent: !s.formSent, formError: s.formError,
+      fPhoneBorder: s.formError ? '#b85c3e' : 'rgba(236,228,214,.16)',
+      setFName: (e) => this.setState({ fName: e.target.value }),
+      setFPhone: (e) => this.setState({ fPhone: e.target.value, formError: '' }),
+      setFMsg: (e) => this.setState({ fMsg: e.target.value }),
+      submitForm: () => {
+        if (!this.validPhone(s.fPhone)) { this.setState({ formError: 'Please enter a valid phone number' }); return; }
+        this.setState({ formSent: true, formError: '' });
+      },
+      // newsletter
+      newsEmail: s.newsEmail, newsSent: s.newsSent, newsNotSent: !s.newsSent,
+      newsBorder: s.newsError ? '#b85c3e' : 'rgba(236,228,214,.16)',
+      setNewsEmail: (e) => this.setState({ newsEmail: e.target.value, newsError: false }),
+      submitNews: () => {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.newsEmail)) { this.setState({ newsError: true }); return; }
+        this.setState({ newsSent: true });
+      },
+      newsEnter: (e) => {
+        if (e.key !== 'Enter') return;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.newsEmail)) { this.setState({ newsError: true }); return; }
+        this.setState({ newsSent: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
